@@ -1,0 +1,15 @@
+# Secrets: never commit
+.env
+*.env
+secrets/
+
+# Client PRDs stay in Google Drive (local copies only)
+prd/*
+!prd/.gitkeep
+
+# Tooling
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
