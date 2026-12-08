@@ -8,25 +8,25 @@ Every way the QA workflow can start is listed here. During Layer A each trigger 
 
 | Item | Value | Notes |
 |---|---|---|
-| Pilot Jira project key | `[e.g. QAP]` | A sandbox project is best, so test comments don't reach clients |
-| Log ticket (collects nightly and fallback comments) | `[e.g. QAP-1]` | Create a Task named "QA Agent: Trigger Log" |
-| Test ticket (moved around during tests) | `[e.g. QAP-2]` | Create a Story named "QA Agent: trigger test story" |
-| Status meaning "PRD is ready" | `[PRD Ready]` | Use the existing status name if your workflow has one |
-| Status meaning "dev done, deployed to QA" | `[Ready for QA]` | Often "Ready for QA", "In QA" or "QA" |
-| Module codes for pilot project | `[AUTH = Authentication, DASH = Dashboard]` | Used from Layer B |
-| GitHub repo | `[org-or-user]/qa-agent` | Private |
-| Claude task for T2, T3, T5 | `QA Trigger Receiver` | API trigger. Fire URL + token live only in the Jira rule and your password manager |
-| Claude task for T4 | `QA Nightly` | Schedule trigger |
-| Slack channel (optional) | `[#qa-agent]` | Only if Jira's Slack action is used |
+| Pilot Jira project key | TBD (sample CRM used for practice; real project from lead later) | A sandbox project is best, so test comments don't reach clients |
+| Log ticket (collects nightly and fallback comments) | TBD (needed from A5) | Create a Task named "QA Agent: Trigger Log" |
+| Test ticket (moved around during tests) | TBD (needed from A5) | Create a Story named "QA Agent: trigger test story" |
+| Status meaning "PRD is ready" | TBD (needed from A5) | Use the existing status name if your workflow has one |
+| Status meaning "dev done, deployed to QA" | TBD (needed from A5) | Often "Ready for QA", "In QA" or "QA" |
+| Module codes for pilot project | AUTH = Authentication, DASH = Dashboard, SET = Settings (sample CRM) | Used from Layer B |
+| GitHub repo | abinash-m/qa-agent | Private |
+| Claude task for T2, T3, T5 | TBD (needed from A5) | API trigger. Fire URL + token live only in the Jira rule and your password manager |
+| Claude task for T4 | TBD (needed from A5) | Schedule trigger |
+| Slack channel (optional) | TBD (needed from A5) | Only if Jira's Slack action is used |
 
 ## 2. Triggers
 
 | ID | Trigger | Fires when | Set up in | Sends | Layer A action (test only) | Later action | Who fires it | Status |
 |---|---|---|---|---|---|---|---|---|
-| T1 | Manual command | Someone types `/verification-checklist <modules>` in Claude Code inside this repo | `.claude/skills/verification-checklist/SKILL.md` | Module names | Reply in Claude Code + a line in `docs/trigger-test-log.md` | Build the real Verification Checklist | QA / dev | To test |
-| T2 | PRD ready | A Jira ticket moves to **PRD Ready** | Jira Automation rule `QA Agent - T2 PRD Ready` → Claude task `QA Trigger Receiver` | Trigger ID, issue key, issue URL | Comment on that ticket | Draft the checklist for the PRD linked in the ticket | Lead / BA | To build |
-| T3 | Ready for QA | A story moves to **Ready for QA** | Jira Automation rule `QA Agent - T3 Ready for QA` → Claude task `QA Trigger Receiver` | Trigger ID, issue key, issue URL | Comment on that ticket | Run that story's test cases | Developer | To build |
-| T4 | Nightly | Every day at 11:05 PM IST | Claude task `QA Nightly` (schedule trigger) | Nothing | Comment on the log ticket | Nightly regression run + summary | Automatic | To build |
+| T1 | Manual command | Someone types `/verification-checklist <modules>` in Claude Code inside this repo | `.claude/skills/verification-checklist/SKILL.md` | Module names | Reply in Claude Code + a line in `docs/trigger-test-log.md` | Build the real Verification Checklist | QA / dev | Pass (08 Dec 2026) |
+| T2 | PRD ready | A Jira ticket moves to **PRD Ready** | Jira Automation rule `QA Agent - T2 PRD Ready` → Claude task `QA Trigger Receiver` | Trigger ID, issue key, issue URL | Comment on that ticket | Draft the checklist for the PRD linked in the ticket | Lead / BA | Later (after Layer D) |
+| T3 | Ready for QA | A story moves to **Ready for QA** | Jira Automation rule `QA Agent - T3 Ready for QA` → Claude task `QA Trigger Receiver` | Trigger ID, issue key, issue URL | Comment on that ticket | Run that story's test cases | Developer | Later (after Layer D) |
+| T4 | Nightly | Every day at 11:05 PM IST | Claude task `QA Nightly` (schedule trigger) | Nothing | Comment on the log ticket | Nightly regression run + summary | Automatic | Later (after Layer D) |
 | T5 | Deployed to QA | The dev pipeline finishes a QA deploy | One extra step in the dev pipeline → Claude task `QA Trigger Receiver` | Trigger ID, build number, environment URL | Comment on the log ticket | Smoke run on the new build | Dev pipeline | **Later** (needs dev lead) |
 
 Why 11:05 PM and not 11:00: scheduled runs set exactly on the hour can start several minutes late.
